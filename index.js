@@ -151,6 +151,11 @@ server.setRequestHandler(ListToolsRequestSchema, async () => {
         inputSchema: { type: "object", properties: {} }
       },
       {
+        name: "etf_list_exchange",
+        description: "Get unique exchange values for ETFs",
+        inputSchema: { type: "object", properties: {} }
+      },
+      {
         name: "etf_quote",
         description: "Get an ETF quote",
         inputSchema: {
@@ -322,6 +327,17 @@ server.setRequestHandler(ListToolsRequestSchema, async () => {
       {
         name: "stocks_quote",
         description: "Get a stock quote",
+        inputSchema: {
+          type: "object",
+          properties: {
+            ticker: { type: "string", description: "Stock ticker (e.g., AAPL)" }
+          },
+          required: ["ticker"]
+        }
+      },
+      {
+        name: "stocks_actions",
+        description: "Get dividend and split history for a stock",
         inputSchema: {
           type: "object",
           properties: {
@@ -1439,6 +1455,10 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
       endpoint = `etfs/list/type`;
       result = await makeApiRequest(endpoint, { method: 'GET' });
     }
+    else if (name === "etf_list_exchange") {
+      endpoint = `etfs/list/exchange`;
+      result = await makeApiRequest(endpoint, { method: 'GET' });
+    }
     else if (name === "etf_quote") {
       endpoint = `etfs/${args.ticker}/quote`;
       result = await makeApiRequest(endpoint, { method: 'GET' });
@@ -1522,6 +1542,10 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
     }
     else if (name === "stocks_quote") {
       endpoint = `stocks/${args.ticker}/quote`;
+      result = await makeApiRequest(endpoint, { method: 'GET' });
+    }
+    else if (name === "stocks_actions") {
+      endpoint = `stocks/${args.ticker}/actions`;
       result = await makeApiRequest(endpoint, { method: 'GET' });
     }
     else if (name === "stocks_prices") {

@@ -76,6 +76,7 @@ Real-time quotes and historical price data for US and global equities.
 |------|-------------|
 | `stocks_tickers` | List stock tickers, optionally filtered by country or exchange |
 | `stocks_quote` | Get current quote/details for a stock ticker |
+| `stocks_actions` | Get dividend and split history for a stock ticker |
 | `stocks_prices` | Get historical price data (supports `from`, `to`, `frame`) |
 
 ### Crypto
