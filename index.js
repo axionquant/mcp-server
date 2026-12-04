@@ -88,7 +88,62 @@ server.setRequestHandler(ListToolsRequestSchema, async () => {
       // ---------- ESG ----------
       {
         name: "esg_data",
-        description: "Get ESG scores for a specific ticker",
+        description: "Get all ESG scores for a specific ticker",
+        inputSchema: {
+          type: "object",
+          properties: {
+            ticker: { type: "string", description: "Stock ticker (e.g., AAPL)" }
+          },
+          required: ["ticker"]
+        }
+      },
+      {
+        name: "esg_overall",
+        description: "Get the overall ESG score for a specific ticker",
+        inputSchema: {
+          type: "object",
+          properties: {
+            ticker: { type: "string", description: "Stock ticker (e.g., AAPL)" }
+          },
+          required: ["ticker"]
+        }
+      },
+      {
+        name: "esg_social",
+        description: "Get the social pillar score for a specific ticker",
+        inputSchema: {
+          type: "object",
+          properties: {
+            ticker: { type: "string", description: "Stock ticker (e.g., AAPL)" }
+          },
+          required: ["ticker"]
+        }
+      },
+      {
+        name: "esg_governance",
+        description: "Get the governance pillar score for a specific ticker",
+        inputSchema: {
+          type: "object",
+          properties: {
+            ticker: { type: "string", description: "Stock ticker (e.g., AAPL)" }
+          },
+          required: ["ticker"]
+        }
+      },
+      {
+        name: "esg_controversy",
+        description: "Get the controversy score for a specific ticker",
+        inputSchema: {
+          type: "object",
+          properties: {
+            ticker: { type: "string", description: "Stock ticker (e.g., AAPL)" }
+          },
+          required: ["ticker"]
+        }
+      },
+      {
+        name: "esg_environment",
+        description: "Get the environmental pillar score for a specific ticker",
         inputSchema: {
           type: "object",
           properties: {
@@ -1414,6 +1469,26 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
     // ---------- ESG ----------
     else if (name === "esg_data") {
       endpoint = `esg/${args.ticker}`;
+      result = await makeApiRequest(endpoint, { method: 'GET' });
+    }
+    else if (name === "esg_overall") {
+      endpoint = `esg/${args.ticker}/overall`;
+      result = await makeApiRequest(endpoint, { method: 'GET' });
+    }
+    else if (name === "esg_social") {
+      endpoint = `esg/${args.ticker}/social`;
+      result = await makeApiRequest(endpoint, { method: 'GET' });
+    }
+    else if (name === "esg_governance") {
+      endpoint = `esg/${args.ticker}/governance`;
+      result = await makeApiRequest(endpoint, { method: 'GET' });
+    }
+    else if (name === "esg_controversy") {
+      endpoint = `esg/${args.ticker}/controversy`;
+      result = await makeApiRequest(endpoint, { method: 'GET' });
+    }
+    else if (name === "esg_environment") {
+      endpoint = `esg/${args.ticker}/environment`;
       result = await makeApiRequest(endpoint, { method: 'GET' });
     }
 

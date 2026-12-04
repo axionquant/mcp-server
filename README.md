@@ -245,7 +245,12 @@ Environmental, social, and governance scoring.
 
 | Tool | Description |
 |------|-------------|
-| `esg_data` | Get ESG (Environmental, Social, Governance) scores for a ticker |
+| `esg_data` | Get all ESG (Environmental, Social, Governance) scores for a ticker |
+| `esg_overall` | Get the overall ESG score for a ticker |
+| `esg_social` | Get the social pillar score for a ticker |
+| `esg_governance` | Get the governance pillar score for a ticker |
+| `esg_controversy` | Get the controversy score for a ticker |
+| `esg_environment` | Get the environmental pillar score for a ticker |
 
 ### Supply Chain
 
