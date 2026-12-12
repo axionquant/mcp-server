@@ -98,6 +98,8 @@ Foreign exchange rates and currency pair data.
 | `forex_tickers` | List forex pairs, optionally filtered by country or exchange |
 | `forex_quote` | Get current details for a forex pair |
 | `forex_prices` | Get historical price data |
+| `forex_forward_rate` | Get theoretical forward rates for a forex pair (optional `tenor`) |
+| `forex_forward_points` | Get forward points for a forex pair (optional `tenor`) |
 
 ### Futures
 
@@ -139,6 +141,9 @@ Macroeconomic datasets and calendar events sourced from FRED.
 | `econ_search` | Search for economic datasets |
 | `econ_dataset` | Get a time series by dataset ID |
 | `econ_calendar` | Get economic calendar events (filterable by country, currency, category, importance) |
+| `econ_bonds` | List government bonds (filterable by country and tenor) |
+| `econ_bond` | Get a single government bond by ticker |
+| `econ_bond_list` | List distinct bond tickers, countries or tenors |
 
 ### News
 
@@ -251,6 +256,7 @@ Environmental, social, and governance scoring.
 | `esg_governance` | Get the governance pillar score for a ticker |
 | `esg_controversy` | Get the controversy score for a ticker |
 | `esg_environment` | Get the environmental pillar score for a ticker |
+| `esg_csa` | Get the Corporate Sustainability Assessment (CSA) score for a ticker |
 
 ### Supply Chain
 

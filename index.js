@@ -152,6 +152,17 @@ server.setRequestHandler(ListToolsRequestSchema, async () => {
           required: ["ticker"]
         }
       },
+      {
+        name: "esg_csa",
+        description: "Get the Corporate Sustainability Assessment (CSA) score for a specific ticker",
+        inputSchema: {
+          type: "object",
+          properties: {
+            ticker: { type: "string", description: "Stock ticker (e.g., MSFT)" }
+          },
+          required: ["ticker"]
+        }
+      },
 
       // ---------- ETF (note plural endpoints) ----------
        {
@@ -540,6 +551,30 @@ server.setRequestHandler(ListToolsRequestSchema, async () => {
           required: ["ticker"]
         }
       },
+      {
+        name: "forex_forward_rate",
+        description: "Get theoretical forward rates for a forex pair, optionally for a single tenor",
+        inputSchema: {
+          type: "object",
+          properties: {
+            ticker: { type: "string", description: "Forex ticker (e.g., EURUSD)" },
+            tenor: { type: "string", enum: ["1M", "2M", "3M", "6M", "9M", "1Y", "2Y"], description: "Optional tenor; omit for the full curve" }
+          },
+          required: ["ticker"]
+        }
+      },
+      {
+        name: "forex_forward_points",
+        description: "Get forward points for a forex pair, optionally for a single tenor",
+        inputSchema: {
+          type: "object",
+          properties: {
+            ticker: { type: "string", description: "Forex ticker (e.g., EURUSD)" },
+            tenor: { type: "string", enum: ["1M", "2M", "3M", "6M", "9M", "1Y", "2Y"], description: "Optional tenor; omit for the full curve" }
+          },
+          required: ["ticker"]
+        }
+      },
 
       // ---------- Futures (renamed from 'future' to 'futures') ----------
       {
@@ -740,6 +775,39 @@ server.setRequestHandler(ListToolsRequestSchema, async () => {
             query: { type: "string", description: "Natural language description of the data you need" }
           },
           required: ["query"]
+        }
+      },
+      {
+        name: "econ_bonds",
+        description: "List government bonds, optionally filtered by country and/or tenor",
+        inputSchema: {
+          type: "object",
+          properties: {
+            country: { type: "string", description: "ISO country code (e.g., 'US', 'DE', 'JP')" },
+            tenor: { type: "string", description: "Bond tenor (e.g., '10Y', '2Y', '30Y')" }
+          }
+        }
+      },
+      {
+        name: "econ_bond",
+        description: "Get a single government bond by its ticker",
+        inputSchema: {
+          type: "object",
+          properties: {
+            ticker: { type: "string", description: "Bond ticker (e.g., 'US10Y')" }
+          },
+          required: ["ticker"]
+        }
+      },
+      {
+        name: "econ_bond_list",
+        description: "List distinct government bond tickers, countries or tenors",
+        inputSchema: {
+          type: "object",
+          properties: {
+            col: { type: "string", enum: ["ticker", "country", "tenor"], description: "Column to list distinct values for" }
+          },
+          required: ["col"]
         }
       },
 
@@ -1491,6 +1559,10 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
       endpoint = `esg/${args.ticker}/environment`;
       result = await makeApiRequest(endpoint, { method: 'GET' });
     }
+    else if (name === "esg_csa") {
+      endpoint = `esg/${args.ticker}/csa`;
+      result = await makeApiRequest(endpoint, { method: 'GET' });
+    }
 
     // ---------- ETF (plural endpoints) ----------
 
@@ -1695,6 +1767,14 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
       endpoint = `forex/${args.ticker}/prices${buildQueryString({ from: args.from, to: args.to, frame: args.frame })}`;
       result = await makeApiRequest(endpoint, { method: 'GET' });
     }
+    else if (name === "forex_forward_rate") {
+      endpoint = `forex/${args.ticker}/forward-rate${buildQueryString({ tenor: args.tenor })}`;
+      result = await makeApiRequest(endpoint, { method: 'GET' });
+    }
+    else if (name === "forex_forward_points") {
+      endpoint = `forex/${args.ticker}/forward-points${buildQueryString({ tenor: args.tenor })}`;
+      result = await makeApiRequest(endpoint, { method: 'GET' });
+    }
 
     // ---------- Futures ----------
     else if (name === "futures_tickers") {
@@ -1799,6 +1879,18 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
     }
     else if (name === "econ_find") {
       endpoint = `econ/find${buildQueryString({ query: args.query })}`;
+      result = await makeApiRequest(endpoint, { method: 'GET' });
+    }
+    else if (name === "econ_bonds") {
+      endpoint = `econ/bonds${buildQueryString({ country: args.country, tenor: args.tenor })}`;
+      result = await makeApiRequest(endpoint, { method: 'GET' });
+    }
+    else if (name === "econ_bond") {
+      endpoint = `econ/bond/${args.ticker}`;
+      result = await makeApiRequest(endpoint, { method: 'GET' });
+    }
+    else if (name === "econ_bond_list") {
+      endpoint = `econ/bond/list/${args.col}`;
       result = await makeApiRequest(endpoint, { method: 'GET' });
     }
 
